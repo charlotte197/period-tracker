@@ -149,7 +149,7 @@ fun SettingsScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("关于", fontFamily = SourceHanNormal, fontSize = 16.sp, color = TextDark)
                         Spacer(Modifier.weight(1f))
-                        Text("版本 1.1.3", fontFamily = SourceHanNormal, fontSize = 12.sp, color = TextFaint)
+                        Text("版本 1.0.0", fontFamily = SourceHanNormal, fontSize = 12.sp, color = TextFaint)
                     }
                     Spacer(Modifier.height(6.dp))
                     Text(

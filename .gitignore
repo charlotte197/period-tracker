@@ -9,3 +9,10 @@
 .externalNativeBuild/
 .cxx/
 *.class
+
+# 签名密钥与口令（绝不提交）
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+signing/

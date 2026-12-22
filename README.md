@@ -66,3 +66,9 @@ app/src/main/java/com/periodrecord/app/
   脚本会：递增 `versionCode/versionName` → 构建并跑全部单测 → 渲染截图 → `git commit` + `git tag v1.1.4` → `git push` → `gh release create`（自动附带 `period-tracker-v1.1.4.apk` 和 5 张截图；本地同时保留中文名 `经期记录-v1.1.4.apk`）。
 - 手动步骤：`git pull` → 修改 → 构建测试 → `git add -A && git commit -m "..."` → `git tag vX.Y.Z` → `git push --tags` → `gh release create ...`。
 - 需要备份的只有：GitHub 仓库；若以后做正式签名包，`keystore` 文件与密码必须另行安全备份（不要提交进仓库）。
+
+## 正式包（release 签名）
+- 签名密钥与口令存放在 **仓库外** 的 `../signing/`（`period-tracker-release.jks`、`keystore.properties`），已被 `.gitignore` 排除（`*.jks`、`keystore.properties`、`signing/`），不会提交到 GitHub。请离线备份该目录，丢失后无法升级已安装用户。
+- 构建命令：`gradle assembleRelease`（已开启 R8 代码压缩 + 资源压缩）。
+- 首版信息：包名 `com.WTY.periodrecord`，versionName `1.0.0`，versionCode `1`；证书 CN=WTY, C=CN。
+- 产物：`app/build/outputs/apk/release/app-release.apk`（已签名，可直接上架/安装）。

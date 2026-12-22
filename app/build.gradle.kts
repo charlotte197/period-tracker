@@ -1,3 +1,7 @@
+import java.util.Properties
+import java.io.File
+import java.io.FileInputStream
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -9,16 +13,35 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.periodrecord.app"
+        applicationId = "com.WTY.periodrecord"
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "1.1.3"
+        versionCode = 1
+        versionName = "1.0.0"
+    }
+
+    signingConfigs {
+        create("release") {
+            // 签名密钥与口令存放在仓库外 ../signing/（不提交到 GitHub）
+            val f = rootProject.file("../signing/keystore.properties")
+            if (f.exists()) {
+                val p = Properties()
+                FileInputStream(f).use { p.load(it) }
+                storeFile = File(f.parentFile, p.getProperty("storeFile"))
+                storePassword = p.getProperty("storePassword")
+                keyAlias = p.getProperty("keyAlias")
+                keyPassword = p.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            val f = rootProject.file("../signing/keystore.properties")
+            if (f.exists()) signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {
