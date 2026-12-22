@@ -29,6 +29,9 @@ PY
 APK_SRC="app/build/outputs/apk/debug/app-debug.apk"
 APK_OUT="../经期记录-v$VERSION.apk"
 cp "$APK_SRC" "$APK_OUT"
+# GitHub Release 附件名用 ASCII（gh 会丢弃中文文件名）
+APK_REL="../period-tracker-v$VERSION.apk"
+cp "$APK_SRC" "$APK_REL"
 mkdir -p ../screenshots && cp app/build/screenshots/0*.png ../screenshots/
 
 git add -A
@@ -36,5 +39,6 @@ git commit -m "Release v$VERSION: $NOTES"
 git tag "v$VERSION"
 git push
 git push --tags
-gh release create "v$VERSION" "$APK_OUT" ../screenshots/0*.png --title "v$VERSION" --notes "$NOTES"
+gh release create "v$VERSION" "$APK_REL" ../screenshots/0*.png --title "v$VERSION" --notes "$NOTES"
+rm -f "$APK_REL"
 echo "已发布 v$VERSION"

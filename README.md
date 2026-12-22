@@ -63,6 +63,6 @@ app/src/main/java/com/periodrecord/app/
   ```bash
   ./release.sh 1.1.4 "本次更新说明"
   ```
-  脚本会：递增 `versionCode/versionName` → 构建并跑全部单测 → 渲染截图 → `git commit` + `git tag v1.1.4` → `git push` → `gh release create`（自动附带 `经期记录-v1.1.4.apk` 和 5 张截图）。
+  脚本会：递增 `versionCode/versionName` → 构建并跑全部单测 → 渲染截图 → `git commit` + `git tag v1.1.4` → `git push` → `gh release create`（自动附带 `period-tracker-v1.1.4.apk` 和 5 张截图；本地同时保留中文名 `经期记录-v1.1.4.apk`）。
 - 手动步骤：`git pull` → 修改 → 构建测试 → `git add -A && git commit -m "..."` → `git tag vX.Y.Z` → `git push --tags` → `gh release create ...`。
 - 需要备份的只有：GitHub 仓库；若以后做正式签名包，`keystore` 文件与密码必须另行安全备份（不要提交进仓库）。
