@@ -47,6 +47,18 @@ class Prefs(context: Context) {
             .apply()
     }
 
+    /** 已补发过“提前一天提醒”的触发日（epochDay 字符串），保证当天只补发一次。 */
+    fun isMakeupFired(key: String): Boolean = (sp.getStringSet("makeup_fired", emptySet()) ?: emptySet()).contains(key)
+
+    fun markMakeupFired(key: String) {
+        val cur = (sp.getStringSet("makeup_fired", emptySet()) ?: emptySet()).toMutableSet()
+        cur.add(key)
+        // 只保留最近 60 天，避免无限增长
+        val minDay = java.time.LocalDate.now().minusDays(60).toEpochDay().toString()
+        cur.removeAll { it < minDay }
+        sp.edit().putStringSet("makeup_fired", cur).apply()
+    }
+
     var scheduledAlarms: Set<String>
         get() = sp.getStringSet("scheduled_alarms", emptySet()) ?: emptySet()
         set(v) = sp.edit().putStringSet("scheduled_alarms", v).apply()
